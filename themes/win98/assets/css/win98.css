@@ -1,0 +1,426 @@
+/* =====================================================================
+   Thème win98 — portfolio au style des fenêtres Windows 98
+   Mise en page pleine largeur : [image][texte] / [texte][image] en alternance.
+   ===================================================================== */
+:root {
+    --desktop: #008080;
+    --face: #c0c0c0;
+    --light: #dfdfdf;
+    --highlight: #ffffff;
+    --shadow: #808080;
+    --dark: #0a0a0a;
+    --title-a: #000080;
+    --title-b: #1084d0;
+    --title-off-a: #808080;
+    --title-off-b: #b5b5b5;
+    --select: #000080;
+    --text: #000000;
+    --link: #0000ee;
+
+    --raised: inset -1px -1px var(--dark), inset 1px 1px var(--highlight),
+              inset -2px -2px var(--shadow), inset 2px 2px var(--light);
+    --sunken: inset -1px -1px var(--highlight), inset 1px 1px var(--shadow),
+              inset -2px -2px var(--light), inset 2px 2px var(--dark);
+    --pressed: inset -1px -1px var(--highlight), inset 1px 1px var(--dark),
+               inset -2px -2px var(--light), inset 2px 2px var(--shadow);
+
+    --font: Tahoma, "MS Sans Serif", "Segoe UI", Verdana, Geneva, sans-serif;
+    --taskbar-h: 46px;
+    --gap: 14px;
+    /* Marge latérale : aucune fenêtre ne touche le bord, sauf le dernier plan (pied de page). */
+    --edge: clamp(14px, 4vw, 56px);
+    color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Défilement « verrouillé » : à la souris et au clavier, win98.js amène chaque
+   plan au centre de l'écran. Sur écran tactile, calage doux natif au centre. */
+html { scroll-behavior: smooth; }
+@media (pointer: coarse) {
+    html { scroll-snap-type: y proximity; scroll-padding: 0 0 var(--taskbar-h); }
+    [data-plan] { scroll-snap-align: center; }
+    .shutdown[data-plan] { scroll-snap-align: end; }
+}
+
+body {
+    margin: 0;
+    padding-bottom: var(--taskbar-h);
+    font-family: var(--font);
+    font-size: 17px;
+    justify-content: center;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--desktop);
+    overflow-x: hidden;
+}
+body.has-max { overflow: hidden; }
+
+img { max-width: 100%; display: block; }
+a { color: var(--link); }
+
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 3px solid var(--dark);
+  padding: 8px;
+}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background: var(--face);
+  box-shadow: var(--raised);
+  color: var(--dark);
+}
+
+
+.muted { color: #444; }
+.ico { flex: none; width: 24px; height: 24px; image-rendering: pixelated; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.skip-link {
+    position: absolute; left: -9999px; top: 8px; z-index: 100;
+    background: var(--face); padding: 8px 12px; box-shadow: var(--raised); color: #000;
+}
+.skip-link:focus { left: 8px; }
+:focus-visible { outline: 1px dotted #000; outline-offset: 2px; }
+
+/* ---------- Primitives ---------- */
+.sunken { box-shadow: var(--sunken); }
+.white { background: #fff; }
+
+.window {
+    position: relative;
+    display: flex; flex-direction: column;
+    background: var(--face);
+    box-shadow: var(--raised);
+    padding: 3px;
+    min-width: 0;
+}
+.window-content { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.window.is-min { align-self: start; }
+.window.is-min .window-content { display: none; }
+.window.is-max {
+    position: fixed; inset: 0 0 var(--taskbar-h) 0; z-index: 45;
+    overflow: auto; transform: none !important; opacity: 1 !important;
+}
+
+.title-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    min-height: 36px; padding: 4px 4px 4px 6px;
+    background: linear-gradient(90deg, var(--title-a), var(--title-b));
+    color: #fff; font-weight: 700; font-size: 17px;
+    user-select: none;
+}
+.title-bar-text { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.title-bar-text span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.title-bar-controls { display: flex; gap: 2px; flex: none; }
+.tb-btn {
+    position: relative; width: 26px; height: 24px; padding: 0; border: 0;
+    background: var(--face); box-shadow: var(--raised); cursor: pointer;
+}
+.tb-btn:active { box-shadow: var(--pressed); }
+.tb-min::after { content: ""; position: absolute; left: 7px; bottom: 6px; width: 10px; height: 3px; background: #000; }
+.tb-max::after { content: ""; position: absolute; left: 6px; top: 4px; width: 13px; height: 12px; border: 1px solid #000; border-top-width: 3px; }
+/* Fenêtre agrandie : icône « Restaurer » (deux fenêtres superposées) */
+.tb-max[aria-pressed="true"]::after { left: 5px; top: 9px; width: 10px; height: 9px; }
+.tb-max[aria-pressed="true"]::before { content: ""; position: absolute; left: 9px; top: 4px; width: 10px; height: 9px; border: 1px solid #000; border-top-width: 3px; }
+.tb-min[aria-pressed="true"]::after { bottom: auto; top: 6px; }
+
+
+.window-body { margin: 18px 22px 22px; }
+.window-body.sunken { margin: 3px; padding: 18px; }
+
+.toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px;
+    border-bottom: 1px solid var(--shadow); box-shadow: 0 1px 0 var(--highlight);
+}
+
+.status-bar { display: flex; gap: 3px; margin-top: 3px; font-size: 14px; }
+.status-field { flex: 1; min-width: 0; padding: 3px 8px; box-shadow: inset -1px -1px var(--highlight), inset 1px 1px var(--shadow); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-width: 110px; min-height: 36px; padding: 6px 18px;
+    background: var(--face); color: #000; text-decoration: none;
+    font: inherit; font-size: 16px;
+    box-shadow: var(--raised); border: 0; cursor: pointer;
+}
+.btn:active { box-shadow: var(--pressed); padding: 7px 17px 5px 19px; }
+.btn-default { outline: 1px solid #000; outline-offset: -1px; }
+.btn-big { font-size: 19px; min-height: 46px; padding: 8px 26px; }
+.button-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+.tabs { display: flex; padding-left: 4px; position: relative; z-index: 1; }
+.tab {
+    padding: 6px 16px; border: 0; background: var(--face); font: inherit; font-size: 16px; cursor: pointer;
+    box-shadow: inset 1px 1px var(--highlight), inset -1px 0 var(--dark), inset -2px 0 var(--shadow);
+    border-top-left-radius: 3px; border-top-right-radius: 3px; margin-top: 3px;
+}
+.tab[aria-selected="true"] { padding: 8px 18px 9px; margin: 0 -2px -2px; position: relative; z-index: 2; font-weight: 700; }
+.tab-panel { padding: 22px; box-shadow: var(--raised); margin-top: -1px; }
+.tab-panel[hidden] { display: none; }
+
+.tag {
+    display: inline-block; margin: 3px 6px 3px 0; padding: 1px 8px;
+    font-size: 14px; background: #ffffe1; border: 1px solid #000;
+}
+
+.progress { position: relative; display: block; height: 26px; padding: 4px; background: #fff; }
+.progress-fill {
+    display: block; height: 100%; width: 0;
+    background: repeating-linear-gradient(90deg, var(--select) 0 11px, transparent 11px 14px);
+}
+
+/* ---------- Introduction ---------- */
+.intro {
+    min-height: calc(100svh - var(--taskbar-h));
+    display: flex; align-items: stretch; padding: var(--gap) var(--edge);
+}
+.win-intro { width: 90%; height: 100%; position:relative ; inset: 0px; margin: auto; }
+.intro-body {
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+    padding: clamp(28px, 7vw, 110px);
+    background:
+        linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,0) 60%),
+        var(--face);
+}
+.intro-hello { margin: 0; font-size: clamp(18px, 2.4vw, 26px); }
+.intro-name { margin: 6px 0 12px; font-size: clamp(48px, 10vw, 140px); line-height: 0.95; letter-spacing: -2px; }
+.intro-name .nom { text-transform: uppercase; color: var(--select); }
+.intro-titre { margin: 0; font-size: clamp(20px, 2.8vw, 32px); font-weight: 700; }
+.intro-accroche { max-width: 40ch; margin: 16px 0 0; font-size: clamp(18px, 2vw, 22px); }
+
+/* ---------- Rangées alternées [image][texte] ---------- */
+.rows { display: grid; gap: calc(var(--gap) * 3); padding: calc(var(--gap) * 3) var(--edge); }
+.row {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--gap); align-items: stretch;
+}
+/* Une rangée sur deux : le texte à gauche, l'image à droite. */
+.row:nth-of-type(even) > :first-child { order: 2; }
+
+.win-image .image-frame { flex: 1; margin: 3px; min-height: clamp(300px, 42vw, 620px); background: var(--desktop); overflow: hidden; display: grid; }
+.win-image img { width: 100%; height: 100%; object-fit: cover; }
+.win-image.is-max img { object-fit: contain; }
+.image-placeholder {
+    display: grid; place-items: center;
+    background:
+        repeating-conic-gradient(rgba(0,0,0,.08) 0 25%, transparent 0 50%) 0 0 / 8px 8px,
+        var(--desktop);
+}
+.image-placeholder .ico { width: clamp(120px, 16vw, 220px); height: auto; filter: drop-shadow(6px 6px 0 rgba(0,0,0,.35)); }
+
+.win-text .window-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.row-kicker { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: var(--select); text-transform: uppercase; letter-spacing: 1px; }
+.row-title { margin: 0 0 16px; font-size: clamp(32px, 4vw, 56px); line-height: 1.05; letter-spacing: -1px; }
+.lead { font-size: 20px; margin: 0 0 16px; }
+
+.timeline, .diplomes, .credits { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.timeline li { display: grid; gap: 2px; padding-left: 14px; border-left: 4px solid var(--select); }
+.tl-date { font-size: 15px; color: var(--select); font-weight: 700; }
+.diplomes li { display: flex; gap: 12px; }
+.diplome-ico { font-size: 26px; line-height: 1.1; }
+.credits { gap: 10px; font-size: 15px; }
+
+.skills { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; }
+.skill { display: grid; grid-template-columns: minmax(130px, 34%) 1fr; align-items: center; gap: 16px; }
+.skill-check { grid-template-columns: auto 1fr; }
+.checkbox { width: 22px; height: 22px; background: #fff; box-shadow: var(--sunken); display: grid; place-items: center; font-size: 15px; font-weight: 700; line-height: 1; }
+
+/* ---------- Lecteur multimédia ---------- */
+.win-player .player { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 4px; }
+.player-screen {
+    position: relative; flex: 1; min-height: clamp(240px, 30vw, 440px);
+    background: #000; box-shadow: var(--sunken); padding: 2px; overflow: hidden;
+}
+.player-canvas { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; display: block; }
+.player:not(.is-playing) .player-canvas { opacity: 0.45; }
+.player-overlay {
+    position: absolute; inset: auto 0 16px; margin: 0; text-align: center;
+    color: #fff; font-size: 16px; text-shadow: 1px 1px 0 #000;
+}
+.player-seek input, .player-volume input { width: 100%; accent-color: var(--select); }
+.player-seek { display: block; padding: 0 2px; }
+.player-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.pbtn {
+    min-width: 46px; height: 38px; padding: 0 10px; border: 0; background: var(--face); box-shadow: var(--raised);
+    font: 700 15px var(--font); cursor: pointer;
+}
+.pbtn:active, .pbtn[aria-pressed="true"] { box-shadow: var(--pressed); }
+.pdivider { width: 2px; height: 30px; margin: 0 4px; border-left: 1px solid var(--shadow); border-right: 1px solid var(--highlight); }
+.player-volume { flex: 1; min-width: 110px; }
+.playlist { list-style: none; margin: 0; padding: 3px; background: #fff; max-height: 168px; overflow: auto; }
+.playlist button {
+    display: flex; gap: 8px; width: 100%; padding: 6px 8px; border: 0; background: none;
+    font: inherit; font-size: 15px; text-align: left; cursor: pointer;
+}
+.playlist button:hover { background: #e8e8f8; }
+.playlist button[aria-current="true"] { background: var(--select); color: #fff; }
+.playlist button[aria-current="true"] .pl-artist { color: #ccd; }
+.pl-num { flex: none; width: 1.6em; }
+.pl-title { font-weight: 700; }
+.pl-artist { color: #555; margin-left: auto; text-align: right; }
+.status-time { flex: 0 0 auto; }
+.win-player.is-max .player-screen { min-height: 60vh; }
+
+/* ---------- Fenêtre des projets : [titre + description][image] ---------- */
+.projects { list-style: none; margin: 3px; padding: 0; background: #fff; }
+.project {
+    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(18px, 3vw, 40px); align-items: center;
+    padding: clamp(20px, 3.5vw, 44px);
+}
+.project + .project { border-top: 2px groove var(--face); }
+.project.no-image { grid-template-columns: 1fr; }
+.project-title { margin: 0 0 12px; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.05; letter-spacing: -1px; }
+.project-title a { color: inherit; text-decoration: none; }
+.project-title a:hover, .project-title a:focus-visible { background: var(--select); color: #fff; outline: none; }
+.project-image { margin: 0; padding: 2px; background: var(--face); }
+.project-image img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* ---------- Pleine largeur : contact ---------- */
+.full { padding: 0 var(--edge) calc(var(--gap) * 3); }
+
+.contact-wrap .win-dialog { width: 100%; }
+.dialog-body { display: flex; gap: 24px; align-items: flex-start; padding: 12px 0; }
+.dialog-body p { margin: 0; font-size: 20px; }
+.dialog-icon {
+    flex: none; width: 52px; height: 52px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--select); color: var(--select);
+    display: grid; place-items: center; font: italic 700 30px Georgia, serif;
+}
+
+.shutdown {
+    min-height: 120svh; padding: 48px 16px;
+    background: #000; color: #ff8c00; text-align: center;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+}
+.shutdown p { margin: 0; max-width: 28em; font-size: clamp(26px, 5vw, 54px); line-height: 1.25; }
+.shutdown .shutdown-small { margin-top: 28px; font-size: 15px; color: #888; max-width: none; }
+.shutdown a { color: #ff8c00; }
+
+/* ---------- Pages projet / liste ---------- */
+.page-wrap { padding: var(--gap) var(--edge); min-height: calc(100svh - var(--taskbar-h)); display: flex; }
+.win-page { width: 100%; }
+.page-body { flex: 1; padding: clamp(18px, 5vw, 64px); }
+.prose { font-size: 18px; line-height: 1.65; max-width: 160svh; }
+.prose h1 { font-size: clamp(36px, 6vw, 68px); line-height: 1.05; margin: 0 0 14px; letter-spacing: -1px; }
+.prose h2 { font-size: 26px; margin: 34px 0 10px; padding-bottom: 4px; border-bottom: 2px solid var(--shadow); }
+.prose > :first-child { margin-top: 0; }
+.prose pre, .prose code { font-family: "Courier New", monospace; font-size: 15px; }
+.prose pre { background: #000; color: #c0c0c0; padding: 14px; overflow-x: auto; }
+.page-image { margin: 20px 0; padding: 2px; }
+.project-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.project-list a { display: flex; gap: 14px; align-items: flex-start; color: #000; text-decoration: none; padding: 8px; }
+.project-list a:hover b { background: var(--select); color: #fff; }
+.project-list .ico { width: 48px; height: 48px; }
+
+.bsod {
+    min-height: 100svh; margin: 0; padding: 15vh 16px;
+    background: #0000aa; color: #fff; font-family: "Courier New", monospace; font-size: 20px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.bsod p { max-width: 680px; width: 100%; }
+.bsod a { color: #fff; }
+.bsod-title { text-align: center; }
+.bsod-title span { background: #c0c0c0; color: #0000aa; padding: 0 8px; }
+
+/* ---------- Barre des tâches ---------- */
+.taskbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    height: var(--taskbar-h); display: flex; align-items: center; gap: 6px; padding: 4px 4px 3px;
+    background: var(--face); box-shadow: inset 0 1px var(--light), inset 0 2px var(--highlight);
+}
+.start-wrap { position: relative; flex: none; }
+.start-btn { min-width: 0; min-height: 0; height: 36px; padding: 2px 10px; font-size: 17px; }
+.start-btn[aria-expanded="true"] { box-shadow: var(--pressed); }
+.start-menu {
+    position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 60;
+    display: flex; min-width: 280px; padding: 3px;
+    background: var(--face); box-shadow: var(--raised);
+}
+.start-menu[hidden] { display: none; }
+.start-banner {
+    width: 32px; background: linear-gradient(0deg, var(--title-a), var(--title-b));
+    display: flex; align-items: flex-end; justify-content: center; padding: 8px 0;
+}
+.start-banner span { writing-mode: vertical-rl; transform: rotate(180deg); color: #c0c0c0; font-size: 20px; white-space: nowrap; }
+.start-banner b { color: #fff; }
+.start-menu ul { list-style: none; margin: 0; padding: 0; flex: 1; }
+.start-menu a { display: flex; align-items: center; gap: 12px; padding: 9px 22px 9px 10px; color: #000; text-decoration: none; font-size: 16px; }
+.start-menu .ico { width: 32px; height: 32px; }
+.start-menu a:hover, .start-menu a:focus-visible { background: var(--select); color: #fff; outline: none; }
+.start-menu .sep { height: 2px; margin: 4px 2px; border-top: 1px solid var(--shadow); border-bottom: 1px solid var(--highlight); }
+
+.task-buttons { flex: 1; display: flex; gap: 4px; min-width: 0; padding-left: 6px; border-left: 1px solid var(--shadow); box-shadow: inset 1px 0 var(--highlight); }
+.task-btn {
+    display: flex; align-items: center; gap: 8px; flex: 0 1 200px; min-width: 0; height: 36px; padding: 0 10px;
+    background: var(--face); color: #000; text-decoration: none; font-size: 16px; box-shadow: var(--raised);
+}
+.task-btn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task-btn.active {
+    box-shadow: var(--pressed); font-weight: 700;
+    background: repeating-conic-gradient(var(--face) 0 25%, #fff 0 50%) 0 0 / 2px 2px;
+}
+.tray { flex: none; height: 36px; display: flex; align-items: center; padding: 0 12px; font-size: 15px; box-shadow: inset -1px -1px var(--highlight), inset 1px 1px var(--shadow); }
+
+/* ---------- Plans : les fenêtres s'ouvrent et se ferment au défilement ----------
+   win98.js marque « is-active » le plan qui croise la ligne de lecture
+   (milieu de l'écran). Les fenêtres des autres plans se « réduisent »
+   vers la barre des tâches, comme sous Windows 98, puis se rouvrent au retour. */
+.skill .progress-fill { width: var(--lvl); }
+.js [data-plan] .window {
+    transform-origin: 50% 100%;
+    transition: opacity 0.36s steps(6), transform 0.36s steps(6), visibility 0s;
+}
+.js [data-plan]:not(.is-active) .window:not(.is-max) {
+    opacity: 0; visibility: hidden;
+    transform: translateY(18vh) scale(0.2);
+    transition: opacity 0.3s steps(5), transform 0.3s steps(5), visibility 0s 0.3s;
+}
+/* Les fenêtres d'un même plan s'ouvrent l'une après l'autre. */
+.js [data-plan].is-active .window + .window { transition-delay: 0.14s; }
+/* Les barres de compétence se remplissent à chaque ouverture. */
+.js [data-plan] .skill .progress-fill { transition: width 1.1s steps(14) 0.35s; }
+.js [data-plan]:not(.is-active) .skill .progress-fill { width: 0; transition: none; }
+.js .shutdown { transition: opacity 0.8s steps(4); }
+.js .shutdown:not(.is-active) { opacity: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    body { font-size: 16px; }
+    .row { grid-template-columns: 1fr; }
+    .row:nth-of-type(even) > :first-child { order: 0; } /* image toujours au-dessus */
+    .win-image .image-frame { min-height: 260px; }
+    .project { grid-template-columns: 1fr; }
+    .project-image { order: -1; }
+}
+@media (max-width: 560px) {
+    :root { --taskbar-h: 44px; --gap: 10px; }
+    .window-body { margin: 14px; }
+    .tab-panel { padding: 14px; }
+    .tab { padding: 6px 10px; font-size: 15px; }
+    .skill { grid-template-columns: 1fr; gap: 4px; }
+    .task-btn { flex: 0 1 auto; padding: 0 8px; }
+    .task-btn span { display: none; }
+    .title-bar { font-size: 15px; }
+    .pl-artist { display: none; }
+    .dialog-body { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js [data-plan] .window, .js [data-plan] .skill .progress-fill, .js .shutdown { transition: none; }
+}
+
+/* Pages projet : simple ouverture de fenêtre au chargement. */
+.boot { animation: boot 0.5s steps(5) both; }
+@keyframes boot { from { opacity: 0; transform: scale(0.4); } }
+@media (prefers-reduced-motion: reduce) { .boot { animation: none; } }

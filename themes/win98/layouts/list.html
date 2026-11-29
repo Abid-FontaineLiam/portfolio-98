@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="page-wrap">
+  {{ partial "window-start.html" (dict "title" (printf "Explorateur — %s" .Title) "icon" "dossier" "class" "win-page boot") }}
+    <div class="toolbar"><a class="btn" href="{{ "/" | relURL }}">◄ Accueil</a></div>
+    <div class="window-body sunken white page-body">
+      {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+      <ul class="project-list">
+        {{ range .RegularPages.ByWeight }}
+        <li><a href="{{ .RelPermalink }}">{{ partial "icon.html" "dossier" }}<span><b>{{ .Title }}</b>{{ with .Description }}<br>{{ . }}{{ end }}</span></a></li>
+        {{ end }}
+      </ul>
+    </div>
+  {{ partial "window-end.html" . }}
+</div>
+{{ end }}

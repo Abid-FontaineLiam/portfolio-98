@@ -1,0 +1,4 @@
+name = "win98"
+license = "MIT"
+description = "Portfolio d'ingénieur·e au style des interfaces Windows 98, avec révélation progressive au défilement."
+min_version = "0.146.0"

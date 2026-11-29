@@ -1,0 +1,8 @@
+baseurl = "https://liabfo-portoflio98.com/"
+title = "LIABFO Portfolio 98"
+theme = "win98"
+defaultContentLanguage = "fr"
+locale = "fr-FR"
+
+[params]
+  description = "Portfolio de Lïam Abid--Fontaine"

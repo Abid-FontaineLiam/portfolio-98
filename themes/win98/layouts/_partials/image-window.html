@@ -1,0 +1,12 @@
+{{- /* Fenêtre « Aperçu » contenant une image (dict: src, alt, name, icon). */ -}}
+{{ partial "window-start.html" (dict "title" (printf "%s : Visuel" (.name | default "image")) "icon" "image" "class" "win-image") }}
+  <div class="image-frame sunken">
+    {{ with .src }}
+    <img 
+      src="{{ . | relURL }}" 
+      alt="{{ $.alt }}" 
+      loading="lazy"
+    > 
+    {{ else }}<div class="image-placeholder" role="img" aria-label="{{ .alt }}">{{ partial "icon.html" ($.icon | default "image") }}</div>{{ end }}
+  </div>
+{{ partial "window-end.html" . }}

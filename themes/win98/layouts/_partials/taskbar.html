@@ -1,0 +1,30 @@
+{{- $home := site.Home -}}
+{{- $hasPlayer := hugo.Data.playlist -}}
+<nav class="taskbar" aria-label="Barre des tâches">
+  <div class="start-wrap">
+    <button class="btn start-btn" type="button" aria-expanded="false" aria-controls="start-menu" data-start>
+      {{ partial "icon.html" "windows" }}<b>Démarrer</b>
+    </button>
+    <div class="start-menu" id="start-menu" hidden>
+      <div class="start-banner"><span>{{ with $home.Params.prenom }}{{ . }} {{ end }}<b>{{ with $home.Params.nom }}{{ . }}{{ else }}Portfolio{{ end }}</b> 98</span></div>
+      <ul>
+        <li><a href="{{ "/#accueil" | relURL }}">{{ partial "icon.html" "windows" }}Accueil</a></li>
+        <li><a href="{{ "/#profil" | relURL }}">{{ partial "icon.html" "ordinateur" }}Profil</a></li>
+        <li><a href="{{ "/#competences" | relURL }}">{{ partial "icon.html" "engrenage" }}Compétences</a></li>
+        <li><a href="{{ "/#projets" | relURL }}">{{ partial "icon.html" "dossier" }}Projets</a></li>
+        {{ if $hasPlayer }}<li><a href="{{ "/#lecteur" | relURL }}">{{ partial "icon.html" "musique" }}Lecteur multimédia</a></li>{{ end }}
+        {{ with $home.Params.cv }}<li><a href="{{ . | relURL }}" download>{{ partial "icon.html" "projet" }}Télécharger le CV</a></li>{{ end }}
+        <li><a href="{{ "/#contact" | relURL }}">{{ partial "icon.html" "contact" }}Contact</a></li>
+        <li class="sep" role="separator"></li>
+        <li><a href="{{ "/#fin" | relURL }}">{{ partial "icon.html" "ordinateur" }}Arrêter…</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="task-buttons">
+    <a class="task-btn" href="{{ "/#profil" | relURL }}" data-task="profil">{{ partial "icon.html" "ordinateur" }}<span>Profil</span></a>
+    <a class="task-btn" href="{{ "/#competences" | relURL }}" data-task="competences">{{ partial "icon.html" "engrenage" }}<span>Compétences</span></a>
+    <a class="task-btn" href="{{ "/#projets" | relURL }}" data-task="projets">{{ partial "icon.html" "dossier" }}<span>Projets</span></a>
+    {{ if $hasPlayer }}<a class="task-btn" href="{{ "/#lecteur" | relURL }}" data-task="lecteur">{{ partial "icon.html" "musique" }}<span>Lecteur</span></a>{{ end }}
+  </div>
+  <div class="tray"><time class="tray-clock" data-clock>--:--</time></div>
+</nav>

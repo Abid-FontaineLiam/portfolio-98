@@ -1,0 +1,176 @@
+{{ define "main" }}
+{{ $p := .Params }}
+{{ $fullname := delimit (slice ($p.prenom | default "") ($p.nom | default "")) " " | strings.TrimSpace }}
+
+{{/* ============ INTRODUCTION ============ */}}
+<header class="intro" id="accueil" data-plan="accueil">
+  {{ partial "window-start.html" (dict "title" "Bienvenue" "icon" "windows" "class" "win-intro") }}
+    <div class="intro-body">
+      <p class="intro-hello">Bienvenue sur le portfolio de</p>
+      <h1 class="intro-name">{{ with $p.prenom }}<span class="prenom">{{ . }}</span> {{ end }}{{ with $p.nom }}<span class="nom">{{ . }}</span>{{ end }}</h1>
+      {{ with $p.titre }}<p class="intro-titre">{{ . }}</p>{{ end }}
+      {{ with $p.accroche }}<p class="intro-accroche">{{ . }}</p>{{ end }}
+      <div class="button-row">
+        <a class="btn btn-default btn-big" href="#profil">Commencer la visite ▼</a>
+      </div>
+    </div>
+  {{ partial "window-end.html" . }}
+</header>
+
+<div class="rows">
+
+  {{/* ---------- Profil : [image][texte] ---------- */}}
+  <article class="row" id="profil" data-plan="profil">
+    {{ partial "image-window.html" (dict "src" $p.photo "alt" (printf "Photo de %s" $fullname) "name" "photo" "icon" "ordinateur") }}
+    {{ partial "window-start.html" (dict "title" (printf "Profil : %s" ($fullname | default "Ingénieur·e")) "icon" "ordinateur" "class" "win-text") }}
+      <div class="window-body">
+        <div class="tabs" role="tablist" aria-label="Profil">
+          <button type="button" class="tab" role="tab" id="tab-presentation" aria-controls="panel-presentation" aria-selected="true">Présentation</button>
+          {{ with $p.formation }}<button type="button" class="tab" role="tab" id="tab-formation" aria-controls="panel-formation" aria-selected="false">Formation</button>{{ end }}
+          {{ with $p.diplomes }}<button type="button" class="tab" role="tab" id="tab-diplomes" aria-controls="panel-diplomes" aria-selected="false">Diplômes</button>{{ end }}
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-presentation" aria-labelledby="tab-presentation">
+          {{ with $p.titre }}<p class="row-kicker">{{ . }}{{ with $p.localisation }} basé à : {{ . }}{{ end }}</p>{{ end }}
+          <h2 class="row-title">Qui suis-je ?</h2>
+          <div class="prose">{{ .Content }}</div>
+        </div>
+        {{ with $p.formation }}
+        <div class="tab-panel" role="tabpanel" id="panel-formation" aria-labelledby="tab-formation">
+          <h2 class="row-title">Formation</h2>
+          <ol class="timeline">
+            {{ range . }}
+            <li>
+              {{ with .periode }}<span class="tl-date">{{ . }}</span>{{ end }}
+              <b>{{ .intitule }}</b>
+              <span>{{ .etablissement }}{{ with .lieu }} — {{ . }}{{ end }}</span>
+            </li>
+            {{ end }}
+          </ol>
+        </div>
+        {{ end }}
+        {{ with $p.diplomes }}
+        <div class="tab-panel" role="tabpanel" id="panel-diplomes" aria-labelledby="tab-diplomes">
+          <h2 class="row-title">Diplômes</h2>
+          <ul class="diplomes">
+            {{ range . }}
+            <li>
+              <span class="diplome-ico" aria-hidden="true">🎓</span>
+              <span><b>{{ .nom }}</b>{{ with .annee }} <span class="muted">({{ . }})</span>{{ end }}{{ with .etablissement }}<br>{{ . }}{{ end }}{{ with .mention }}<br><i>{{ . }}</i>{{ end }}</span>
+            </li>
+            {{ end }}
+          </ul>
+        </div>
+        {{ end }}
+        <div class="button-row">
+          {{ with $p.email }}<a class="btn btn-default" href="mailto:{{ . }}">Me contacter</a>{{ end }}
+          {{ with $p.cv }}<a class="btn" href="{{ . | relURL }}" download>Télécharger le CV</a>{{ end }}
+          {{ range $p.liens }}<a class="btn" href="{{ .url }}" rel="noopener" target="_blank">{{ .nom }}</a>{{ end }}
+        </div>
+      </div>
+    {{ partial "window-end.html" . }}
+  </article>
+
+  {{/* ---------- Compétences : [texte][image] ---------- */}}
+  {{ with site.GetPage "/competences" }}
+  {{ range $i, $cat := .Pages.ByWeight }}
+  <article class="row"{{ if eq $i 0 }} id="competences"{{ end }} data-plan="competences">
+    {{ partial "image-window.html" (dict "src" $cat.Params.image "alt" $cat.Title "name" $cat.Title "icon" ($cat.Params.icone | default "code")) }}
+    {{ partial "window-start.html" (dict "title" (printf "Compétences : %s" $cat.Title) "icon" ($cat.Params.icone | default "code") "class" "win-text") }}
+      <div class="window-body">
+        <p class="row-kicker">Compétences</p>
+        <h2 class="row-title">{{ $cat.Title }}</h2>
+        {{ with $cat.Content }}<div class="prose">{{ . }}</div>{{ end }}
+        <ul class="skills">
+          {{ range $cat.Params.competences }}
+          {{ if isset . "niveau" }}
+          <li class="skill">
+            <span class="skill-name">{{ .nom }}</span>
+            <span class="progress sunken" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ .niveau }}" aria-label="{{ .nom }}" style="--lvl: {{ .niveau }}%"><span class="progress-fill"></span></span>
+          </li>
+          {{ else }}
+          <li class="skill skill-check"><span class="checkbox" aria-hidden="true">✓</span><span class="skill-name">{{ .nom }}</span></li>
+          {{ end }}
+          {{ end }}
+        </ul>
+      </div>
+    {{ partial "window-end.html" . }}
+  </article>
+  {{ end }}
+  {{ end }}
+
+  {{/* ---------- Projets : une seule fenêtre, une entrée [texte][image] par projet ---------- */}}
+  {{ with site.GetPage "/projects" }}
+  {{ $projects := .RegularPages.ByWeight }}
+  {{ if $projects }}
+  <div class="plan-block" id="projets" data-plan="projets">
+    {{ partial "window-start.html" (dict "title" (printf "Mes projets : %d élément(s)" (len $projects)) "icon" "dossier" "class" "win-projects") }}
+      <ul class="projects sunken">
+        {{ range $projects }}
+        <li class="project{{ if not .Params.image }} no-image{{ end }}">
+          <div class="project-text">
+            <p class="row-kicker">{{ with .Params.category }}{{ . }}{{ else }}Projet{{ end }}{{ if not .Date.IsZero }} · {{ .Date.Format "2006" }}{{ end }}</p>
+            <h2 class="project-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+            {{ with .Params.role }}<p><b>Rôle :</b> {{ . }}</p>{{ end }}
+            {{ with .Params.technologies }}<p class="tags">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</p>{{ end }}
+            <div class="button-row">
+              <a class="btn btn-default" href="{{ .RelPermalink }}">Ouvrir le projet</a>
+              {{ with .Params.lien }}<a class="btn" href="{{ . }}" rel="noopener" target="_blank">Voir en ligne</a>{{ end }}
+              {{ with .Params.depot }}<a class="btn" href="{{ . }}" rel="noopener" target="_blank">Code source</a>{{ end }}
+            </div>
+          </div>
+          {{ with .Params.image }}<figure class="project-image sunken"><img src="{{ . | relURL }}" alt="" loading="lazy"></figure>{{ end }}
+        </li>
+        {{ end }}
+      </ul>
+    {{ partial "window-end.html" . }}
+  </div>
+  {{ end }}
+  {{ end }}
+
+  {{/* ---------- Lecteur multimédia ---------- */}}
+  {{ with hugo.Data.playlist }}
+  <article class="row" id="lecteur" data-plan="lecteur">
+    {{ partial "mediaplayer.html" . }}
+    {{ partial "window-start.html" (dict "title" "Piste musicale" "icon" "musique" "class" "win-text") }}
+      <div class="window-body">
+        <p class="row-kicker">Lecteur multimédia</p>
+        <h2 class="row-title">Une pause en musique</h2>
+        <p>Lancez une piste : la fractale de Julia du lecteur réagit au son en temps réel.</p>
+        <p>Toutes les œuvres listées sont libres de droits :</p>
+        <ul class="credits">
+          {{ range . }}
+          <li><b>{{ .titre }}</b> / {{ .artiste }}<br><span class="muted">{{ .licence }} : <a href="{{ .source }}" rel="noopener" target="_blank">source</a></span></li>
+          {{ end }}
+        </ul>
+      </div>
+    {{ partial "window-end.html" . }}
+  </article>
+  {{ end }}
+</div>
+
+{{/* ============ CONTACT ============ */}}
+<div class="full contact-wrap" id="contact" data-plan="contact">
+  {{ partial "window-start.html" (dict "title" "Contact" "icon" "contact" "class" "win-dialog") }}
+    <div class="window-body dialog-body">
+      <div class="dialog-icon" aria-hidden="true">i</div>
+      <div>
+        <p>Mon profil vous intéresse ? Je serais ravi d'échanger avec vous.</p>
+        <div class="button-row">
+          {{ with $p.email }}<a class="btn btn-default" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+          {{ with $p.cv }}<a class="btn" href="{{ . | relURL }}" download>Télécharger le CV</a>{{ end }}
+          {{ range $p.liens }}<a class="btn" href="{{ .url }}" rel="noopener" target="_blank">{{ .nom }}</a>{{ end }}
+        </div>
+      </div>
+    </div>
+  {{ partial "window-end.html" . }}
+</div>
+{{ end }}
+
+{{ define "footer" }}
+<footer class="shutdown" id="fin" data-plan="fin">
+  <p>Merci d'avoir visionné mon portfolio.</p>
+  <p>Vous pouvez maintenant éteindre votre ordinateur en toute sécurité.</p>
+  <p class="shutdown-small">© {{ now.Year }} {{ with site.Home.Params.prenom }}{{ . }} {{ end }}{{ site.Home.Params.nom }} / propulsé par Hugo : <a href="#accueil">Redémarrer ↑</a></p>
+</footer>
+{{ end }}

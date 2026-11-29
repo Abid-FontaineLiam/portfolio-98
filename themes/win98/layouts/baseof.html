@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "fr" }}" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ with .Params.prenom }}{{ . }} {{ end }}{{ with .Params.nom }}{{ . }} — {{ end }}{{ site.Title }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
+  {{ with .Description | default site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  {{ $css := resources.Get "css/win98.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23e03b24' d='M1 2h6v5H1z'/%3E%3Cpath fill='%232a9d3c' d='M8 1h7v6H8z'/%3E%3Cpath fill='%231d5fd0' d='M1 8h6v5H1z'/%3E%3Cpath fill='%23f8c822' d='M8 8h7v6H8z'/%3E%3C/svg%3E">
+  <base target="_blank">
+</head>
+<body class="desktop">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <main id="contenu">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ block "footer" . }}{{ end }}
+  {{ partial "taskbar.html" . }}
+  {{ $js := resources.Get "js/win98.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

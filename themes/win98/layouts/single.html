@@ -1,0 +1,22 @@
+{{ define "main" }}
+<div class="page-wrap">
+  {{ partial "window-start.html" (dict "title" (printf "%s — WordPad" .Title) "icon" "projet" "class" "win-page boot") }}
+    <div class="toolbar">
+      <a class="btn" href="{{ "/#projets" | relURL }}">◄ Retour aux projets</a>
+      {{ with .Params.lien }}<a class="btn" href="{{ . }}" rel="noopener" target="_blank">Voir en ligne</a>{{ end }}
+      {{ with .Params.depot }}<a class="btn" href="{{ . }}" rel="noopener" target="_blank">Code source</a>{{ end }}
+    </div>
+    <div class="window-body sunken white page-body">
+      <article class="prose">
+        <p class="row-kicker">{{ with .Params.category }}{{ . }}{{ end }}{{ if not .Date.IsZero }} : {{ .Date.Format "01/2006" }}{{ end }}</p>
+        <h1>{{ .Title }}</h1>
+        {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+        {{ with .Params.role }}<p><b>Rôle :</b> {{ . }}</p>{{ end }}
+        {{ with .Params.technologies }}<p class="tags">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</p>{{ end }}
+        {{ with .Params.image }}<figure class="page-image sunken"><img src="{{ . | relURL }}" alt=""></figure>{{ end }}
+        {{ .Content }}
+      </article>
+    </div>
+  {{ partial "window-end.html" . }}
+</div>
+{{ end }}
