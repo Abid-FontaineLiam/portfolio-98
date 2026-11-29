@@ -2,3 +2,5 @@ public/*
 !.gitkeep
 rules
 tests/
+.DS_Store
+.hugo_build.lock
