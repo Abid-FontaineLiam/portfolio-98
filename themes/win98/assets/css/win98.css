@@ -56,7 +56,7 @@ body {
 }
 body.has-max { overflow: hidden; }
 
-img { max-width: 100%; display: block; }
+img { max-width: 100%; display: block; pointer-events: none; }
 a { color: var(--link); }
 
 table {
@@ -206,7 +206,7 @@ th {
 /* Une rangée sur deux : le texte à gauche, l'image à droite. */
 .row:nth-of-type(even) > :first-child { order: 2; }
 
-.win-image .image-frame { flex: 1; margin: 3px; min-height: clamp(300px, 42vw, 620px); background: var(--desktop); overflow: hidden; display: grid; }
+.win-image .image-frame { flex: 1; margin: 3px; min-height: clamp(100px, 22vw, 420px); max-height: clamp(130px, 32vw, 520px); background: var(--desktop); overflow: hidden; display: grid; }
 .win-image img { width: 100%; height: 100%; object-fit: cover; }
 .win-image.is-max img { object-fit: contain; }
 .image-placeholder {
@@ -316,7 +316,7 @@ th {
 .prose > :first-child { margin-top: 0; }
 .prose pre, .prose code { font-family: "Courier New", monospace; font-size: 15px; }
 .prose pre { background: #000; color: #c0c0c0; padding: 14px; overflow-x: auto; }
-.page-image { margin: 20px 0; padding: 2px; }
+.page-image { margin: 20px 0; padding: 2px; width: 60%; height: auto; margin-left: auto; margin-right: auto; }
 .project-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
 .project-list a { display: flex; gap: 14px; align-items: flex-start; color: #000; text-decoration: none; padding: 8px; }
 .project-list a:hover b { background: var(--select); color: #fff; }

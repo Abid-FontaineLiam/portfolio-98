@@ -1,7 +1,7 @@
 {{ define "main" }}
 <div class="page-wrap">
   {{ partial "window-start.html" (dict "title" (printf "Explorateur — %s" .Title) "icon" "dossier" "class" "win-page boot") }}
-    <div class="toolbar"><a class="btn" href="{{ "/" | relURL }}">◄ Accueil</a></div>
+    <div class="toolbar"><a class="btn" href="{{ site.Home.RelPermalink }}">◄ Accueil</a></div>
     <div class="window-body sunken white page-body">
       {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
       <ul class="project-list">

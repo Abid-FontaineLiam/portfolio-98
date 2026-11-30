@@ -8,4 +8,6 @@ competences:
   - nom: "Autonomie"
   - nom: "Proactivité"
   - nom: "Communication"
+# PISTE : illustrer chaque qualité par un fait vérifiable, par exemple :
+# « Autonomie : conception seule de l'architecture complète de l'outil de veille pendant mon stage ».
 ---

@@ -2,7 +2,7 @@
 <div class="page-wrap">
   {{ partial "window-start.html" (dict "title" (printf "%s — WordPad" .Title) "icon" "projet" "class" "win-page boot") }}
     <div class="toolbar">
-      <a class="btn" href="{{ "/#projets" | relURL }}">◄ Retour aux projets</a>
+      <a class="btn" href="{{ site.Home.RelPermalink }}#projets">◄ Retour aux projets</a>
       {{ with .Params.lien }}<a class="btn" href="{{ . }}" rel="noopener" target="_blank">Voir en ligne</a>{{ end }}
       {{ with .Params.depot }}<a class="btn" href="{{ . }}" rel="noopener" target="_blank">Code source</a>{{ end }}
     </div>

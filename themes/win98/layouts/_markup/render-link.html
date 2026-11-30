@@ -1,0 +1,11 @@
+{{- /*
+  Rendu des liens Markdown [texte](url).
+  Seuls les liens externes (sources citées : http / https) s'ouvrent dans un nouvel onglet ;
+  les liens internes et les ancres (#section) restent dans la page.
+*/ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $external := in (slice "http" "https") $u.Scheme -}}
+<a href="{{ .Destination | safeURL }}"
+  {{- with .Title }} title="{{ . }}"{{ end }}
+  {{- if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text }}</a>
+{{- /* */ -}}

@@ -1,6 +1,7 @@
-public/*
+public/
 !.gitkeep
-rules
+rules/
 tests/
 .DS_Store
 .hugo_build.lock
+.claude/

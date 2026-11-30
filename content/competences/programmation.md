@@ -3,7 +3,7 @@
 # Les fenêtres apparaissent dans l'ordre de "weight" au fil du défilement.
 title: "Langages de programmation"
 weight: 1
-image: ""           # illustration de la rangée, ex. "images/langages.png" (dans static/)
+image: "images/langages.svg"  # logos Devicon (licence MIT) assemblés en une seule image
 icone: "code"        # code | ordinateur | engrenage | reseau | graphique | globe | dossier
 competences:
   - nom: "C / C++"
@@ -18,4 +18,9 @@ competences:
     niveau: 50
 ---
 
-Voici un résumé de mes compétences en programmation par rapport au langages utilisé.
+Voici un résumé de mon niveau dans les différents langages de programmation que j'utilise.
+
+<!--
+PISTE : un pourcentage seul reste abstrait. Ajouter pour chaque langage un exemple d'usage
+(ex. « C : programmation embarquée », « JavaScript : fractale de Julia ») ou un lien vers un projet.
+-->

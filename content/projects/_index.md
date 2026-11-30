@@ -1,6 +1,11 @@
 ---
 title: "Projets"
-description: "Quelles que projets de démonstration."
+description: "Quelques projets de démonstration."
 ---
 
-Voici une liste de quelque projet personnel et professionnel que j'ai pu réaliser lors de ma formation.
+Voici une sélection de projets personnels et professionnels que j'ai réalisés au cours de ma formation.
+
+<!--
+PISTE : ajouter un projet lié aux systèmes embarqués (Arduino, ESP32, Raspberry Pi…) pour illustrer
+la passion annoncée sur la page d'accueil, et éventuellement un projet universitaire (SAÉ) en équipe.
+-->

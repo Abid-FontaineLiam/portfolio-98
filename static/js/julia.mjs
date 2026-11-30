@@ -10,7 +10,7 @@ const BAYER_8X8 = new Uint8Array([
 ]);
 
 export const PALETTE_FOREGROUND = Object.freeze(["#09091a", "#442a8c", "#a8bf4c "]);
-const LAVA_RGB = new Uint8Array(PALETTE_FOREGROUND.flatMap(hexToRgb));
+const PALETTE_RGB = new Uint8Array(PALETTE_FOREGROUND.flatMap(hexToRgb));
 const FRAME_INTERVAL = 1000 / 8;
 const PARAMETER_RADIUS = 0.6885;
 const POINTER_FACTOR = 0.35;
@@ -217,9 +217,9 @@ function startJuliaAnimation(canvas) {
                 const intensity = 0.5 + 0.5 * Math.sin(smoothIterations * 0.8 - timeSeconds * 1.5);
                 const colorOffset = paletteIndex(intensity, x, y) * 3;
                 const pixel = (y * width + x) * 4;
-                pixels.data[pixel] = LAVA_RGB[colorOffset];
-                pixels.data[pixel + 1] = LAVA_RGB[colorOffset + 1];
-                pixels.data[pixel + 2] = LAVA_RGB[colorOffset + 2];
+                pixels.data[pixel] = PALETTE_RGB[colorOffset];
+                pixels.data[pixel + 1] = PALETTE_RGB[colorOffset + 1];
+                pixels.data[pixel + 2] = PALETTE_RGB[colorOffset + 2];
                 pixels.data[pixel + 3] = 255;
             }
         }
