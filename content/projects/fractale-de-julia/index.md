@@ -15,16 +15,16 @@ description: "Une implémentation JS animée de la fractale de Julia, rendue ave
 
 Après avoir vu la vidéo de _2swap_ ([cf. source](https://youtu.be/Ed1gsyxxwM0)) qui étudie et montre une visualisation de [l'ensemble de _Mandelbrot_](https://fr.wikipedia.org/wiki/Ensemble_de_Mandelbrot), j'ai voulu implémenter cette représentation visuelle, en y ajoutant une particularité : l'utilisation du [tramage de Bayer](https://en.wikipedia.org/wiki/Ordered_dithering).
 
-Ce dernier est un algorithme de tramage ordonné qui il permet de suggérer un grand nombre de nuances à l'aide d'une palette très réduite, une technique très utilisée à l'époque où les écrans n'affichaient que quelques couleurs généralement représenté sur 16 bits.
+Ce dernier est un algorithme de tramage ordonné qui permet de suggérer un grand nombre de nuances à l'aide d'une palette très réduite, une technique très utilisée à l'époque où les écrans n'affichaient que quelques couleurs (souvent 16, soit 4 bits par pixel).
 
 <!-- PISTE : expliquer en une phrase la différence entre l'ensemble de Mandelbrot (c varie, z₀ = 0) et un ensemble de Julia (c fixé, z₀ varie). -->
 
 ## Les détails
 
-D'abord, pour que la représentation visuelle puisse fonctionner, il a fallu permettre l'itération de nombres complexes afin d'appliquer la formule z² + c. Voici un code simple d'explication qui montre une itération simple :
+D'abord, pour que la représentation visuelle puisse fonctionner, il a fallu permettre l'itération de nombres complexes afin d'appliquer la formule z² + c. Voici un exemple de code simplifié qui en montre le principe :
 
 ```
-// l'on défini des valeurs par défault mais elle doivent changer en fonction de la taille du canva
+// on définit des valeurs par défaut, mais elles doivent changer en fonction de la taille du canvas
 const height = 200; const width = 200;
 
 for(let y = 0; y < height; y++)
@@ -35,16 +35,16 @@ for(let y = 0; y < height; y++)
         let real        = 0;
         let imaginary   = 0;
 
-        // pour ne pas de trop stresser la machine, l'exemple reste à 48 itération, ce qui donne un résulta simple mais fonctionnelle.
+        // pour ne pas trop solliciter la machine, l'exemple se limite à 48 itérations, ce qui donne un résultat simple mais fonctionnel.
         for (let iteration = 0; iteration < 48; iteration++) 
         {
             let powerReal       = real;
             let powerImaginary  = imaginary;
 
-            // la fractal représenter et sur un exposant 2.
+            // la fractale représentée utilise l'exposant 2.
             for (let power = 1; power < 2; power++) 
             {
-                // l'on calcule les prochaines puissance des réels et imaginaires.
+                // on calcule les puissances suivantes des parties réelle et imaginaire.
                 const nextPowerReal         = powerReal * real - powerImaginary * imaginary;
                 const nextPowerImaginary    = powerReal * imaginary + powerImaginary * real;
                 powerReal                   = nextPowerReal;
@@ -54,7 +54,7 @@ for(let y = 0; y < height; y++)
             const nextReal      = powerReal + parameterReal;
             const nextImaginary = powerImaginary + parameterImaginary;
 
-            // puis l'on assigne le résulta.
+            // puis on assigne le résultat.
             real        = nextReal;
             imaginary   = nextImaginary;
         }
@@ -62,15 +62,15 @@ for(let y = 0; y < height; y++)
 }
 ```
 
-Pour les couleurs, je me suis contenté d'utiliser une palette de trois couleurs issue du modèle de référence [ST GAMEBOY DELUXE](https://lospec.com/palette-list/st-gameboy-deluxe).
+Pour les couleurs, je me suis contenté d'une palette de trois couleurs tirée de [ST GAMEBOY DELUXE](https://lospec.com/palette-list/st-gameboy-deluxe).
 
 ```
-    export const PALETTE_FOREGROUND = Object.freeze(["#09091a", "#442a8c", "#a8bf4c "]); // aucune couleurs ne peut changer
-    const PALETTE_RGB = new Uint8Array(PALETTE_FOREGROUND.flatMap(hexToRgb)); // pour les représenté sur 255.
+    export const PALETTE_FOREGROUND = Object.freeze(["#09091a", "#442a8c", "#a8bf4c"]); // aucune couleur ne peut changer
+    const PALETTE_RGB = new Uint8Array(PALETTE_FOREGROUND.flatMap(hexToRgb)); // pour les représenter de 0 à 255.
 ```
 
 Puis, pour le tramage, j'ai utilisé la matrice de Bayer 8×8 afin d'obtenir le plus de détails possible à l'affichage. Cette matrice est d'ailleurs précalculée pour optimiser les performances.
-Là voici :
+La voici :
 ```
 const BAYER_8X8 = new Uint8Array([
     0, 48, 12, 60, 3, 51, 15, 63,
@@ -84,13 +84,12 @@ const BAYER_8X8 = new Uint8Array([
 ]);
 ```
 
-Cependant pour afficher le résulta de cette matrice Bayer avec les pixels de l'image il faut utiliser une fonction qui retourne le seuil
-normalisé de la dite-matrice.
+Cependant, pour appliquer cette matrice de Bayer aux pixels de l'image, il faut utiliser une fonction qui retourne le seuil normalisé de ladite matrice.
 
 ```
 export function bayerThreshold(x, y) 
 {
-    // le (x & 7) et un raccourci plus rapide pour ne pas faire (x % 8)
+    // (x & 7) est un raccourci plus rapide que (x % 8)
     return (BAYER_8X8[(y & 7) * 8 + (x & 7)] + 0.5) / 64;
 }
 ```
@@ -103,8 +102,8 @@ Le résultat obtenu est visible dans la section du lecteur multimédia de la pag
 Contrairement à la vidéo, la fractale est animée au ralenti et légèrement floutée pour éviter des changements de couleurs trop brusques.
 
 <!-- PISTE : conclure par ce que le projet t'a appris et les améliorations possibles (WebGL / shader, zoom interactif…). -->
-Est-ce qu'il serait possible d'apporté des amélioration ?
-> Oui, notament en utilisant la puissance de WebGL et des 'shader', le code que je vient de montrée et fait en javascript et donc interprété par le navigateur web.
-> Or avec cette amélioration, le code serais compilé en Web Assembly, et donc plus rapide à faire executer.
+Serait-il possible d'y apporter des améliorations ?
+> Oui, notamment en exploitant la puissance de WebGL et des _shaders_. Le code que je viens de montrer est écrit en JavaScript et s'exécute donc sur le processeur (CPU), pixel après pixel.
+> Avec un _shader_, le calcul serait exécuté directement par la carte graphique (GPU), qui traite des milliers de pixels en parallèle : le rendu serait donc bien plus rapide.
 
-Si ce topique vous intéresse, je vous invite à regarder cette article qui parle des bases en WebGL ([cf. source](https://webglfundamentals.org/webgl/lessons/webgl-shaders-and-glsl.html))
+Si ce sujet vous intéresse, je vous invite à lire cet article qui présente les bases de WebGL ([cf. source](https://webglfundamentals.org/webgl/lessons/webgl-shaders-and-glsl.html))

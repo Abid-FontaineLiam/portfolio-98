@@ -19,6 +19,7 @@ formation:
   - periode: "2024 — aujourd'hui"
     intitule: "BUT Informatique"
     etablissement: "Institue Universitaire de Technologique de Nord Franche-Comté"
+    etablissement: "Institut universitaire de technologie (IUT) Nord Franche-Comté"
     lieu: "Belfort"
   - periode: "2021 — 2024"
     intitule: "Formation générale, spécialités NSI (Numérique et Sciences Informatiques) et Physique-Chimie"
@@ -35,9 +36,7 @@ diplomes:
 ---
 
 Je suis Lïam, étudiant en informatique, passionné par la programmation de systèmes embarqués, les LLM et les jeux vidéo.
-Mon objectif est d'approfondir mes compétences et mes connaissances dans ce domaine en pratiquant et en apprenant sur le terrain.
 
-C'est pourquoi je recherche actuellement un stage dans ce secteur, qui me permettrait d'atteindre cet objectif.
 
 <!--
 PISTES D'AMÉLIORATION :
