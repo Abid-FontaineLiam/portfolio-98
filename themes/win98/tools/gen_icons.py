@@ -225,8 +225,8 @@ def i_image():
     ic.paint(rect(5, 8, 26, 23), "#87ceeb")
     ic.paint(ellipse(21.5, 12.5, 2.6, 2.6), "#ffff00")
     hills = {(x, y) for x, y in rect(5, 8, 26, 23) if y >= 18 + round(2.2 * math.sin(x / 3.2))}
-    ic.paint(hills, "#008000")
-    ic.paint({(x, y) for x, y in hills if y >= 21 + round(1.5 * math.sin(x / 2.1 + 1))}, "#006000")
+    #ic.paint(hills, "#008000")
+    #ic.paint({(x, y) for x, y in hills if y >= 21 + round(1.5 * math.sin(x / 2.1 + 1))}, "#006000")
     return ic
 
 

@@ -57,7 +57,7 @@ body {
 body.has-max { overflow: hidden; }
 
 img, svg, video, canvas, iframe { max-width: 100%; }
-img, video { height: auto; display: block; }
+img, video { height: auto; display: block; user-select: none; -webkit-user-drag: none; }
 
 a { color: var(--link); }
 

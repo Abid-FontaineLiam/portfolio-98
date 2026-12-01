@@ -61,13 +61,13 @@ En outre, l'ensemble de l'architecture repose sur Docker, chaque conteneur jouan
    - créer un contexte de discussion précis et simple, pour ne pas consommer trop de tokens ;
    - modifier le template [_Jinja_](https://palletsprojects.com/projects/jinja/) pour inclure davantage d'informations utiles et mettre en place des garde-fous ;
    - enrichir les embeddings d'entrée pour que le LLM comprenne mieux le contexte de discussion ;
-   - traiter les embeddings par lots (_batches_) pour mieux découper le travail initial ;
+   - traiter les embeddings par lots que l'on appelle _batches_ pour mieux découper le travail initial ;
    - mettre en place un [_RAG (Retrieval-Augmented Generation)_](https://aws.amazon.com/fr/what-is/retrieval-augmented-generation/) pour maximiser la cohérence des résultats ;
    - enfin, utiliser une grammaire [_GBNF_](https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md) pour formater toutes les réponses en JSON.
 
 2. Une autre difficulté, liée à la précédente, a été de fournir au LLM des outils (_tools_) qu'il puisse utiliser. Cela impliquait la mise en place d'embeddings spécialisés, avec de nombreuses vérifications sur ce qui était demandé, afin de ne transmettre au LLM que les informations utiles à sa réponse.
 
-3. Enfin, le plus difficile et le plus long a été de développer une API capable d'interagir avec les principaux points d'accès (_endpoints_) de llama.cpp malgré une documentation du système très complexe.
+3. Enfin, le plus difficile et le plus long a été de développer une API capable d'interagir avec les principaux points d'accès de llama.cpp malgré une documentation du système très complexe.
 
 ---
 ### Définition :

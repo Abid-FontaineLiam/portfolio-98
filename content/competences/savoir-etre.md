@@ -1,7 +1,7 @@
 ---
 title: "Savoir-être"
 weight: 3
-image: ""           # illustration de la rangée, ex. "images/langages.png" (dans static/)
+image: "images/globe.svg"           # illustration de la rangée, ex. "images/langages.png" (dans static/)
 icone: "globe"
 competences:
   - nom: "Travail en équipe"

@@ -1,7 +1,7 @@
 ---
 title: "Langues parlées"
 weight: 1           # PISTE : même poids que « Langages de programmation » ; l'ordre dépend alors du titre. Mieux vaut des poids distincts.
-image: ""           # illustration de la rangée, ex. "images/langages.png" (dans static/)
+image: "images/say.svg"           # illustration de la rangée, ex. "images/langages.png" (dans static/)
                     # PISTE : une image de drapeaux ou de globe compléterait cette fenêtre.
 icone: "dossier"        # code | ordinateur | engrenage | reseau | graphique | globe | dossier
 competences:

@@ -7,17 +7,20 @@ role: "Expérimentation visuelle en JS"
 description: "Une implémentation JS animée de la fractale de Julia, rendue avec un tramage (dithering) Bayer 8×8."
 # PISTE : renseigner "technologies", "depot" (lien GitHub) et "image" (capture de la fractale)
 # comme prévu par l'archétype archetypes/projects.md.
+image: "images/julia.gif"
 ---
 
 ## La base du projet
-
-<!-- PISTE : insérer ici une capture d'écran ou un GIF de la fractale, ex. ![Fractale de Julia tramée](/images/julia.png) -->
 
 Après avoir vu la vidéo de _2swap_ ([cf. source](https://youtu.be/Ed1gsyxxwM0)) qui étudie et montre une visualisation de [l'ensemble de _Mandelbrot_](https://fr.wikipedia.org/wiki/Ensemble_de_Mandelbrot), j'ai voulu implémenter cette représentation visuelle, en y ajoutant une particularité : l'utilisation du [tramage de Bayer](https://en.wikipedia.org/wiki/Ordered_dithering).
 
 Ce dernier est un algorithme de tramage ordonné qui permet de suggérer un grand nombre de nuances à l'aide d'une palette très réduite, une technique très utilisée à l'époque où les écrans n'affichaient que quelques couleurs (souvent 16, soit 4 bits par pixel).
 
-<!-- PISTE : expliquer en une phrase la différence entre l'ensemble de Mandelbrot (c varie, z₀ = 0) et un ensemble de Julia (c fixé, z₀ varie). -->
+> Cependant je tien à préciser que la fractal de julia à pour base l'ensemble de Mandelbrot mais les deux son différents :
+|Propiétés | Julia | Mandelbort |
+|:--------:|:-----:|:----------:|
+| Formule | z^2 + c | z^2 + c |
+| Variation | c et fixé, et z0 varie | c varie et z^0 = 0 |
 
 ## Les détails
 
@@ -101,9 +104,8 @@ Enfin, l'animation consiste à faire orbiter le paramètre c, qui représente la
 Le résultat obtenu est visible dans la section du lecteur multimédia de la page principale.
 Contrairement à la vidéo, la fractale est animée au ralenti et légèrement floutée pour éviter des changements de couleurs trop brusques.
 
-<!-- PISTE : conclure par ce que le projet t'a appris et les améliorations possibles (WebGL / shader, zoom interactif…). -->
 Serait-il possible d'y apporter des améliorations ?
-> Oui, notamment en exploitant la puissance de WebGL et des _shaders_. Le code que je viens de montrer est écrit en JavaScript et s'exécute donc sur le processeur (CPU), pixel après pixel.
-> Avec un _shader_, le calcul serait exécuté directement par la carte graphique (GPU), qui traite des milliers de pixels en parallèle : le rendu serait donc bien plus rapide.
+> Oui, notamment en exploitant la puissance de WebGL et des _shaders_. Le code que je viens de montrer est écrit en JavaScript et s'exécute donc sur le processeur (le CPU), pixel après pixel.
+> Avec un _shader_, le calcul serait exécuté directement par la carte graphique (le GPU), qui lui traite des milliers de pixels en parallèle : le rendu serait donc bien plus rapide.
 
 Si ce sujet vous intéresse, je vous invite à lire cet article qui présente les bases de WebGL ([cf. source](https://webglfundamentals.org/webgl/lessons/webgl-shaders-and-glsl.html))
